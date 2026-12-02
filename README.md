@@ -60,8 +60,8 @@ Activate the conda environment with
 Search one position by coordinates, or by HEALPix pixel (nside 32):
 
 ```bash
-python simple_adl_morpho/search.py --config simple_adl_morpho/config.yaml --outfile out.csv --ra 56.36 --dec -60.45
-python simple_adl_morpho/search.py --config simple_adl_morpho/config.yaml --outfile out.csv --nside 32 --ipix 11460
+python search.py --config config.yaml --outfile out.csv --ra 56.36 --dec -60.45
+python search.py --config config.yaml --outfile out.csv --nside 32 --ipix 11460
 ```
 
 ### Choosing the query mode
@@ -88,9 +88,9 @@ affecting the `SEEING` and `FWHM_RATIO` features and, consequently, the star/gal
 
 ```bash
 # cone (default)
-python simple_adl_morpho/search.py --config simple_adl_morpho/config.yaml --outfile out.csv --nside 32 --ipix 11812
+python search.py --config config.yaml --outfile out.csv --nside 32 --ipix 11812
 # healpix
-python simple_adl_morpho/search.py --config simple_adl_morpho/config.yaml --outfile out.csv --nside 32 --ipix 11812 --query healpix
+python search.py --config config.yaml --outfile out.csv --nside 32 --ipix 11812 --query healpix
 ```
 
 The two modes return different catalogues, so the peaks differ. State the mode when you compare
@@ -99,7 +99,7 @@ or report results.
 Plot one candidate:
 
 ```bash
-python simple_adl_morpho/plot_hotspot.py --ra 56.36 --dec -60.45 --mod 19.5
+python plot_hotspot.py --ra 56.36 --dec -60.45 --mod 19.5
 ```
 
 ## Parallel search procedure
