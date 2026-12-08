@@ -171,8 +171,8 @@ if __name__ == '__main__':
                         help='Nside of HEALPix pixelization [int]')
     parser.add_argument('--ipix',type=int,required=False,
                         help='Pixel index [int]')
-    parser.add_argument('--query',type=str,required=False,choices=['cone','healpix'],
-                        help='Catalogue query: cone (coordinates, default) or healpix (nside=32 pixel)')
+    parser.add_argument('--query',type=str,required=False,choices=['cone','cone_calib','healpix'],
+                        help='Catalogue query: cone (coordinates, default), cone_calib (cone with DELVE-wide pixel calibration) or healpix (nside=32 pixel)')
     args = parser.parse_args()
 
     if args.ra and args.dec:

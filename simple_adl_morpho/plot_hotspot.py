@@ -40,8 +40,8 @@ if __name__ == '__main__':
                         help='Declination of target position [deg]')
     parser.add_argument('--mod',type=float,required=False,
                         help='Distance modulus [mag]')
-    parser.add_argument('--query',type=str,required=False,choices=['cone','healpix'],
-                        help='Catalogue query: cone (coordinates, default) or healpix (nside=32 pixel)')
+    parser.add_argument('--query',type=str,required=False,choices=['cone','cone_calib','healpix'],
+                        help='Catalogue query: cone (coordinates, default), cone_calib (cone with DELVE-wide pixel calibration) or healpix (nside=32 pixel)')
     args = parser.parse_args()
 
     with open(args.config, 'r') as ymlfile:

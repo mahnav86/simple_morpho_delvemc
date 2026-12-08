@@ -14,6 +14,7 @@ import scipy.interpolate
 import scipy.ndimage
 
 import simple_adl_morpho.query_morpho
+import simple_adl_morpho.morphy_calib_query
 import simple_adl_morpho.query_healpix_morpho
 # import simple_adl.query_healpix
 # import simple_adl.query_healpix_nei
@@ -127,10 +128,14 @@ class Region():
         r_radius = 1.0337 # MN: radius of the region in degrees (equal area to an nside=32 pixel, 3.36 deg^2)
         # r_radius = 1.9026 # MN: circumscribes an nside=32 pixel (hp.max_pixrad(32)); covers the pixel but ~11.4 deg^2
 
-        # Query mode, chosen per run: 'cone' (default, coordinates) or 'healpix'
-        # (ring256 query of the nside=32 pixel). Set with search.py --query.
-        if self.survey.catalog.get('query', 'cone') == 'healpix':
+        # Query mode, chosen per run: 'cone' (default, coordinates), 'cone_calib'
+        # (same cone, with the DELVE-wide pixel calibration) or 'healpix' (ring256
+        # query of the nside=32 pixel). Set with search.py / plot_hotspot.py --query.
+        query_mode = self.survey.catalog.get('query', 'cone')
+        if query_mode == 'healpix':
             data = simple_adl_morpho.query_healpix_morpho.query(self.survey.catalog['profile'], [self.pix_center], rmax=self.survey.catalog['mag_max'], stars=stars, galaxies=galaxies)
+        elif query_mode == 'cone_calib':
+            data = simple_adl_morpho.morphy_calib_query.query(self.survey.catalog['profile'], self.ra, self.dec, radius=r_radius, gmax=self.survey.catalog['mag_max'], stars=stars, galaxies=galaxies)
         else:
             data = simple_adl_morpho.query_morpho.query(self.survey.catalog['profile'], self.ra, self.dec, radius=r_radius, gmax=self.survey.catalog['mag_max'], stars=stars, galaxies=galaxies)
 
