@@ -120,6 +120,29 @@ python simple_adl_morpho/plot_hotspot.py --ra 56.36 --dec -60.45 --mod 19.5
 - If grep finds "Job done" but the log looks incomplete, open the log in a different editor, since
   some editors do not load the whole file.
 
+## Reducing the candidate list
+
+`reduce_peaks.py` reads a candidate list (for example `candidate_list.csv` from `make_list.py`),
+applies optional SIG and MODULUS cuts, and removes duplicate detections. It writes a new file.
+
+The steps run in this order:
+
+1. Keep rows with SIG > `--sig-min`, if given (strict).
+2. Keep rows with `--mod-min` < MODULUS < `--mod-max`, if both are given (both strict).
+3. Remove duplicates: rows with the same RA and Dec are duplicates. The first remaining row for
+   each position is kept.
+
+Filtering comes first, so a position is kept if any of its rows passes both cuts. The kept row is
+the first one in the file, not necessarily the one with the highest SIG. Run the script on the raw
+candidate list, not on a file that has already been reduced, so the cuts see every detection.
+
+```
+python simple_adl_morpho/reduce_peaks.py candidate_list.csv candidate_list_unique.csv
+python simple_adl_morpho/reduce_peaks.py candidate_list.csv out.csv --sig-min 5 --mod-min 17 --mod-max 20
+```
+
+The script prints how many rows each step removed and how many unique rows were written.
+
 ## Generated files
 
 Logs, results, plots, candidate lists and `nohup.out` are generated and are listed in
