@@ -6,6 +6,8 @@ Modified for DELVE-MC by
 Mahdieh Navabi
 """
 __author__ = "Sidney Mau"
+import os
+
 import pandas as pd
 import numpy as np
 import healpy as hp
@@ -71,7 +73,7 @@ def nside32toring256(pixel_32_array):
     return all
 
 # Define the main path
-list_calib_values = pd.read_csv('/user/HS501/mn00962/Documents/delve_calibration/table_calibration.csv')
+list_calib_values = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calibration', 'table_calibration.csv'))
 
 #--------------------------------------------------------------------------------
 
