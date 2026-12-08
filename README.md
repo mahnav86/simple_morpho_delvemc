@@ -150,13 +150,6 @@ The script prints how many rows each step removed and how many unique rows were 
 Logs, results, plots, candidate lists and `nohup.out` are generated and are listed in
 `.gitignore`. They are not part of the repository.
 
-## Known issues
-
-- `parallel_search.py` still has a hard-coded morphocloud Python path and log paths for one
-  machine. Check them before a run.
-- Some known objects are missed by the search. See the findings notes in the project folder.
-
 ## Licence
 
-To be decided. The original `simple_adl` code is MIT-licensed (Sidney Mau). Add a licence file
-before making the repository public.
+To be decided. The original `simple_adl` code is MIT-licensed (Sidney Mau). 
