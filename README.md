@@ -152,4 +152,4 @@ Logs, results, plots, candidate lists and `nohup.out` are generated and are list
 
 ## Licence
 
-To be decided. The original `simple_adl` code is MIT-licensed (Sidney Mau). 
+The original `simple_adl` code is MIT-licensed (Sidney Mau). 
