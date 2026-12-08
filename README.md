@@ -108,10 +108,10 @@ python plot_hotspot.py --ra 56.36 --dec -60.45 --mod 19.5
 2. In `parallel_search.py`, set the number of threads and the file paths for your machine.
    On Linux, check the number of threads per core with `lscpu`. Try a short test run with fewer
    threads first.
-3. Run `python simple_adl_morpho/parallel_search.py`. On a cluster, use `nohup` so the job keeps
+3. Run `python parallel_search.py`. On a cluster, use `nohup` so the job keeps
    running after you disconnect, then follow it with `tail -f nohup.out`.
 4. Check per-search logs in `log_dir/`.
-5. Run `python simple_adl_morpho/make_list.py` to create `candidate_list.csv`, and review it.
+5. Run `python make_list.py` to create `candidate_list.csv`, and review it.
 6. In `parallel_plot_hotspot.py`, set the thread count and paths, then run it to make plots.
 
 ## Checking the output
@@ -139,8 +139,8 @@ the first one in the file, not necessarily the one with the highest SIG. Run the
 candidate list, not on a file that has already been reduced, so the cuts see every detection.
 
 ```
-python simple_adl_morpho/reduce_peaks.py candidate_list.csv candidate_list_unique.csv
-python simple_adl_morpho/reduce_peaks.py candidate_list.csv out.csv --sig-min 5 --mod-min 17 --mod-max 20
+python reduce_peaks.py candidate_list.csv candidate_list_unique.csv
+python reduce_peaks.py candidate_list.csv out.csv --sig-min 5 --mod-min 17 --mod-max 20
 ```
 
 The script prints how many rows each step removed and how many unique rows were written.
@@ -150,13 +150,6 @@ The script prints how many rows each step removed and how many unique rows were 
 Logs, results, plots, candidate lists and `nohup.out` are generated and are listed in
 `.gitignore`. They are not part of the repository.
 
-## Known issues
-
-- `parallel_search.py` still has a hard-coded morphocloud Python path and log paths for one
-  machine. Check them before a run.
-- Some known objects are missed by the search. See the findings notes in the project folder.
-
 ## Licence
 
-To be decided. The original `simple_adl` code is MIT-licensed (Sidney Mau). Add a licence file
-before making the repository public.
+To be decided. The original `simple_adl` code is MIT-licensed (Sidney Mau). 
