@@ -6,6 +6,8 @@ Modified for DELVE-MC by
 Mahdieh Navabi
 """
 __author__ = "Sidney Mau"
+import os
+
 import pandas as pd
 import numpy as np
 import healpy as hp
@@ -48,7 +50,8 @@ def apply_calib(list, ra_c, dec_c):
     return calib_g, calib_r, calib_i
 
 # Define the main path
-list_calib= pd.read_csv('/user/HS501/mn00962/Documents/delve_calibration/table_calibration.csv')
+CALIB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calibration', 'table_calibration.csv')
+list_calib = pd.read_csv(CALIB_FILE)
 
 
 

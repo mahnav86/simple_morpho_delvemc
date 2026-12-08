@@ -15,13 +15,16 @@ import warnings
 from functools import lru_cache
 
 import healpy as hp
+import os
+
 import numpy as np
 import pandas as pd
 
 from simple_adl_morpho.morpho_separation import fetch, classify, MAG_SENT
 
 # DELVE-wide calibration: one row per nside=32 pixel, offsets r, g, i (mag).
-CALIB_FILE = "/user/HS501/mn00962/Documents/delve_calibration/table_calibration.csv"
+# The table is stored next to this module, so the path works from any checkout.
+CALIB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "calibration", "table_calibration.csv")
 list_calib = pd.read_csv(CALIB_FILE)
 
 # Pixels whose i-band calibration is invalid (i offset about -80 mag). For these
