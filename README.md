@@ -3,7 +3,7 @@
 Search for ultra-faint Milky Way satellite (dwarf galaxy) candidates in DELVE-MC DR3, using a
 simple binned hotspot search with morphocloud star/galaxy separation.
 
-This is the `simple_adl_morpho` package, derived from `simple_adl` (Sidney Mau, MIT licence) and 'simple_delvemc' (Joanna Sakowska).
+This is the `simple_adl_morpho` package, derived from `simple_adl` (Sidney Mau, MIT licence) and `simple_delvemc` (Joanna Sakowska).
 It is a work in progress.
 
 ## What is in this repository
